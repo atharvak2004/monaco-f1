@@ -40,8 +40,7 @@ export const content = {
       tags: ['React.js', 'Redux', 'Django REST Framework', 'Docker'], url: 'http://lms.indeedinspiring.com/', screenshot: './projects/lms.jpg', image: '', color: '#e4572e' },
     { title: 'Monaco F1 Portfolio', kind: 'Interactive 3D Website', text: 'Personal project. You are in it right now.',
       points: ['A drivable F1 car on a street circuit built from the real Monaco track layout.', 'Lap timing, start lights, a battery boost, driving help and an autopilot.', 'A 3D pit garage that presents my work, on desktop and touch screens.', 'Engine sound generated in the browser, with no audio files.'],
-      // Add the web address to url once the site is online, and a Visit button appears.
-      tags: ['Three.js', 'JavaScript', 'Vite', 'Web Audio API'], url: '', screenshot: './projects/f1-portfolio.jpg', image: '', color: '#b30009' },
+      tags: ['Three.js', 'JavaScript', 'Vite', 'Web Audio API'], url: 'https://f1.atharvakadam.in/', screenshot: './projects/f1-portfolio.jpg', image: '', color: '#b30009' },
     { title: 'Flowers & Garlands', kind: 'E-Commerce Platform', text: 'Client work at Prushal Technology.',
       points: ['Next.js storefront and admin panel with product listings, category filtering and cart workflows.', 'Django backend with GraphQL APIs, and WebSockets for real-time updates.'],
       tags: ['Next.js', 'Django', 'GraphQL', 'WebSockets', 'Tailwind CSS'], url: 'https://www.flowersandgarlands.com/', screenshot: './projects/flowers-and-garlands.jpg', image: '', color: '#3f4fa3' },
