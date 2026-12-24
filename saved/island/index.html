@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16213a">
+<meta name="description" content="An interactive 3D portfolio. Drive the van around the island to explore.">
+<title>Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚐</text></svg>">
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D island. All content is also available from the menu."></canvas>
+
+<button id="start" disabled><span id="start-label">Loading</span><small id="start-hint">Sound on. Press M to mute.</small></button>
+
+<nav id="hud" hidden>
+  <button id="btn-menu">Menu</button>
+  <button id="btn-map">Map</button>
+  <button id="btn-time">Time</button>
+  <button id="btn-sound" aria-pressed="true">Sound on</button>
+</nav>
+<div id="lap" hidden role="status"></div>
+<div id="toast" role="status" hidden></div>
+<div id="help" hidden><b>WASD</b> drive <b>Shift</b> boost <b>Space</b> brake <b>H</b> horn <b>R</b> reset <b>Scroll</b> zoom</div>
+<button id="prompt" hidden></button>
+<div id="stick" hidden><i></i></div>
+<button id="boost" hidden>Boost</button>
+
+<dialog id="panel"><button id="close">Close</button><div id="panel-body"></div></dialog>
+<div id="wipe"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

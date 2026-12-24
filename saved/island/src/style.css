@@ -1,0 +1,45 @@
+:root{--ink:#16213a;--paper:#fff4dc;--van:#f2b632;--coral:#e4572e;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--ink);font:400 17px/1.55 Karla,sans-serif}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#start{position:fixed;inset:0;width:100%;background:none;color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:max(6vh,28px);z-index:5;transition:opacity .4s}
+#start span{font:400 clamp(28px,5vw,46px)/1.1 "Bowlby One",sans-serif}
+#start small{font-size:16px;margin-top:10px;opacity:.85}
+#start:disabled{cursor:progress}
+#start.gone{opacity:0;pointer-events:none}
+#hud{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;display:flex;gap:8px;z-index:3}
+#hud button,#boost,#close{background:var(--paper);padding:10px 16px;min-height:44px;border-radius:10px;font-weight:700;box-shadow:0 3px 0 rgba(22,33,58,.55);transition:transform .1s,box-shadow .1s}
+#hud button:hover,#close:hover{background:var(--van)}
+#hud button:active,#boost:active,#close:active{transform:translateY(3px);box-shadow:none}
+#lap{position:fixed;top:max(16px,env(safe-area-inset-top));left:16px;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-weight:700;font-variant-numeric:tabular-nums;z-index:3}
+#toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:10px;font-weight:700;z-index:3;text-align:center;max-width:90vw}
+#help{position:fixed;left:16px;bottom:16px;color:var(--paper);background:rgba(22,33,58,.78);padding:9px 14px;border-radius:10px;font-size:15px;z-index:2}
+#help b{margin-left:10px}#help b:first-child{margin-left:0}
+#prompt{position:fixed;left:0;top:0;background:var(--van);padding:10px 18px;min-height:44px;border-radius:10px;font-weight:700;white-space:nowrap;box-shadow:0 3px 0 rgba(22,33,58,.55);z-index:3}
+#stick{position:fixed;left:24px;bottom:max(28px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(22,33,58,.4);border:3px solid var(--paper);z-index:3;touch-action:none}
+#stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--paper)}
+#boost{position:fixed;right:24px;bottom:max(52px,env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;z-index:3;user-select:none;-webkit-user-select:none;touch-action:none}
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(620px,calc(100vw - 32px));max-height:min(80vh,760px);border-radius:16px;overflow:auto}
+dialog::backdrop{background:rgba(22,33,58,.6)}
+dialog[open]{animation:pop .22s cubic-bezier(.2,.9,.3,1)}
+@keyframes pop{from{transform:translateY(24px) scale(.97);opacity:0}}
+#close{position:sticky;float:right;top:16px;margin:16px 16px 0 12px;background:#fff;z-index:1}
+#panel-body{padding:26px 28px 30px}
+h2{font:400 32px/1.15 "Bowlby One",sans-serif;margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;margin:26px 0 6px}
+p{margin:0 0 14px;max-width:60ch}
+#panel-body img{width:100%;border-radius:10px;display:block;margin:0 0 16px}
+.links{list-style:none;padding:0;margin:0}
+.links li{border-top:2px solid rgba(22,33,58,.14)}
+.links a,.links button,.links span{display:flex;justify-content:space-between;gap:16px;width:100%;padding:13px 4px;font-weight:700;background:none;color:var(--ink);text-align:left;text-decoration:none}
+.links a:hover,.links button:hover{color:#b53a17}
+.links em{font-style:normal;font-weight:400}
+.visit{display:inline-block;background:#b53a17;color:#fff;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:10px}
+#map{width:min(100%,56vh);margin-inline:auto;aspect-ratio:1;border-radius:12px;display:block;margin-bottom:14px}
+#wipe{position:fixed;inset:0;background:var(--ink);clip-path:circle(0 at 50% 50%);pointer-events:none;z-index:4;transition:clip-path .38s ease-in}
+#wipe.on{clip-path:circle(75% at 50% 50%)}
+@media(max-width:560px){#hud{left:16px;gap:6px}#hud button{flex:1;padding:10px 6px;font-size:15px}#lap{top:76px}#toast{top:132px}h2{font-size:26px}#panel-body{padding:22px 20px 26px}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}#wipe{transition:none}}
